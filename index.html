@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillVerse AI — Play. Discover. Learn. Get Verified.</title>
+    <script>
+        window.addEventListener('error', function(e) {
+            var div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.top = '0';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = '#ff0055';
+            div.style.color = 'white';
+            div.style.padding = '15px';
+            div.style.zIndex = '999999';
+            div.style.fontSize = '14px';
+            div.style.fontFamily = 'monospace';
+            div.style.whiteSpace = 'pre-wrap';
+            div.style.boxSizing = 'border-box';
+            div.textContent = 'Error: ' + e.message + '\nFile: ' + e.filename + '\nLine: ' + e.lineno + ':' + e.colno + '\nStack: ' + (e.error ? e.error.stack : 'N/A');
+            (document.body || document.documentElement).appendChild(div);
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            var div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.top = '0';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = '#ff9900';
+            div.style.color = 'black';
+            div.style.padding = '15px';
+            div.style.zIndex = '999999';
+            div.style.fontSize = '14px';
+            div.style.fontFamily = 'monospace';
+            div.style.whiteSpace = 'pre-wrap';
+            div.style.boxSizing = 'border-box';
+            div.textContent = 'Promise Rejection: ' + e.reason;
+            (document.body || document.documentElement).appendChild(div);
+        });
+    </script>
+    <meta name="description" content="AI-powered gamified career discovery platform. Play 10 unique interactive game worlds, discover your hidden talents through behavior analysis, and get a personalized career roadmap powered by AI.">
+    <meta name="keywords" content="career discovery, skill assessment, gamified learning, talent DNA, career guidance, AI career counselor">
+    <meta name="theme-color" content="#0a0a1a">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/design-system.css?v=13">
+<link rel="stylesheet" href="css/animations.css?v=13">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation — visible after login -->
+        <nav id="sidebar" class="sidebar hidden" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="sidebar-logo" onclick="SV.navigate('dashboard')">
+                    <div class="logo-icon-wrap">
+                        <span class="logo-icon">🎮</span>
+                        <span class="logo-pulse"></span>
+                    </div>
+                    <span class="logo-text">SkillVerse<span class="logo-ai">AI</span></span>
+                </div>
+                <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                    <span class="toggle-bar"></span>
+                </button>
+            </div>
+
+            <div class="sidebar-stats" id="sidebar-stats"></div>
+            <div class="sidebar-nav" id="sidebar-nav"></div>
+            <div class="sidebar-user" id="sidebar-user"></div>
+        </nav>
+
+        <!-- Mobile Header (visible only on mobile/tablet) -->
+        <header class="mobile-header hidden" id="mobile-header">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation">
+                <span>☰</span>
+            </button>
+            <div class="mobile-logo" onclick="SV.navigate('dashboard')">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">SkillVerse<span class="logo-ai">AI</span></span>
+            </div>
+            <button class="mobile-logout-btn" onclick="SV.logout()" aria-label="Logout">
+                <span>➔</span>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content" role="main">
+            <!-- Pages render here dynamically -->
+        </main>
+
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+        <!-- Modal Overlay -->
+        <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+            <div id="modal-content" class="modal-content"></div>
+        </div>
+
+        <!-- Global Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <p class="loading-text">Analyzing your potential...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts — loaded in dependency order -->
+    <script src="js/data.js?v=15"></script>
+    <script src="js/ai.js?v=15"></script>
+    <script src="js/games.js?v=15"></script>
+    <script src="js/pages.js?v=15"></script>
+
+    <!-- Three.js core + OrbitControls (required by engine) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- Three.js Postprocessing modules (Bloom & Composer) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+    <!-- Engine & Game submodules -->
+    <script src="js/engine/postprocessing.js?v=15"></script>
+    <script src="js/engine/skybox.js?v=15"></script>
+    <script src="js/engine/three-setup.js?v=15"></script>
+    <script src="js/engine/city-map.js?v=15"></script>
+
+    <script src="js/minigames/registry.js?v=15"></script>
+    <script src="js/minigames/runner.js?v=15"></script>
+    <script src="js/minigames/designlab.js?v=15"></script>
+    <script src="js/minigames/puzzle.js?v=15"></script>
+    <script src="js/minigames/platformer.js?v=15"></script>
+    <script src="js/minigames/shooter.js?v=15"></script>
+
+    <script src="js/telemetry.js?v=15"></script>
+    <script src="js/avatar/avatar.js?v=15"></script>
+    <script src="js/guild/guild.js?v=15"></script>
+    <script src="js/effects/weather.js?v=15"></script>
+    <script src="js/effects/daynight.js?v=15"></script>
+    <script src="js/pages-world.js?v=15"></script>
+    <script src="js/app.js?v=15"></script>
+</body>
+</html>

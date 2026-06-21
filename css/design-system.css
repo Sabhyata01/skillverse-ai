@@ -1,0 +1,123 @@
+/* Design System for SkillVerse – Cyber‑punk AAA aesthetic */
+
+:root {
+  /* Core palette – neon HSL values */
+  --color-primary: hsl(280, 80%, 60%);   /* electric purple */
+  --color-accent: hsl(190, 90%, 55%);    /* cyan glow */
+  --color-background: hsl(210, 15%, 8%); /* deep night */
+  --color-surface: hsl(210, 15%, 12%);   /* slightly lighter panel */
+  --color-text-primary: hsl(0, 0%, 95%);
+  --color-text-secondary: hsl(0, 0%, 70%);
+  --color-success: hsl(140, 70%, 45%);
+  --color-error: hsl(0, 80%, 55%);
+  --radius: 8px;
+  --transition: all 0.25s ease;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: 'Inter', 'Outfit', 'Bebas Neue', sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Glass‑morphism cards */
+.card {
+  background: rgba(20, 20, 30, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(30, 30, 45, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+/* Buttons */
+.btn {
+  background: var(--color-primary);
+  color: var(--color-text-primary);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+/* Links */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--color-primary);
+}
+
+/* Scrollbars – neon */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: var(--radius);
+}
+
+/* Utility classes */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+
+/* Responsive Career World Grid */
+.career-world-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.career-cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .career-world-layout {
+    grid-template-columns: 1.8fr 1.2fr;
+  }
+  .career-cities-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .career-world-layout {
+    grid-template-columns: 1fr;
+  }
+  .career-cities-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
